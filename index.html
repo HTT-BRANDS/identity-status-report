@@ -1676,7 +1676,7 @@ figure figcaption {
 
       <aside class="workbook-callout" aria-labelledby="workbook-current-state-heading">
         <h3 id="workbook-current-state-heading">The internal workbook now carries the row-level drilldown.</h3>
-        <p><strong>state-of-identity.xlsx</strong> is the current internal companion workbook. It keeps the public story above, then adds non-public user-level sheets for role translation, Entra-to-POS joins, proposed extension attributes, match confidence, POS-only provision candidates, and cross-brand consolidation.</p>
+        <p><strong>state-of-identity.xlsx</strong> remains the current internal companion workbook, and the stakeholder package now adds <strong>identity-final-truth-portfolio-2026-05-14.xlsx</strong>: a portfolio-level relational workbook for Entra accounts, guests, POS staff matches, groups, enterprise apps, Conditional Access, licenses, shared-account risk, source freshness, and refresh blockers.</p>
         <div class="workbook-grid">
           <div class="workbook-card"><span class="sheet">B0</span><h4>Role Translation</h4><p>Maps raw Zenoti job names and Mindbody flags into the canonical 4-tier RBAC model. Mindbody has no native manager flag, so that tier needs Entra group membership or operator override.</p></div>
           <div class="workbook-card"><span class="sheet">B1 / B2</span><h4>BCC + FN Zenoti Detail</h4><p>~1,130 BCC rows and ~3,470 FN rows joined on canonical email, with BEFORE, POS native, AFTER proposal, and match-quality bands.</p></div>
@@ -1685,7 +1685,8 @@ figure figcaption {
           <div class="workbook-card"><span class="sheet">B6</span><h4>Cross-Brand Identity</h4><p>251 names appearing in 2+ tenants, proposed canonical tenant, and license-savings estimate per duplicate identity.</p></div>
           <div class="workbook-card"><span class="sheet">Matched first</span><h4>Then POS-only</h4><p>Each brand detail sheet stacks matched Entra+POS rows first, then POS-only staff who may need provisioning before backfill.</p></div>
           <div class="workbook-card"><span class="sheet">Color model</span><h4>Before → POS → After → Match</h4><p>Soft maroon marks Entra-before, warm gray marks POS-native, soft gold marks proposed Entra attributes, and match confidence is green/yellow/orange/red.</p></div>
-          <div class="workbook-card"><span class="sheet">Access</span><h4>Internal only</h4><p>The workbook contains user-level identity and POS detail. The public site summarizes it but does not publish the XLSX.</p></div>
+          <div class="workbook-card"><span class="sheet">Portfolio</span><h4>Final truth workbook started</h4><p>The new portfolio workbook combines 1,228 tenant accounts, 719 external guests, 432 POS email matches, 773 group assignments, enterprise app findings, Conditional Access policy counts, license assignments, and shared-account risk.</p></div>
+          <div class="workbook-card"><span class="sheet">Access</span><h4>Internal only</h4><p>The workbooks contain user-level identity and POS detail. The public site summarizes them but does not publish the XLSX files.</p></div>
         </div>
       </aside>
     </div>
@@ -1704,7 +1705,7 @@ figure figcaption {
         <div class="timeline-step done">
           <div class="when">Complete · 2026-05-13</div>
           <h5>Audit run — 5 tenants, 1,112 humans, 6,853 POS staff</h5>
-          <p>State-of-identity workbook updated to 17 sheets: 10 presentation tabs plus B0–B6 row-level drilldowns for role translation, brand detail, POS-only candidates, and cross-brand consolidation. Signature audit and HTT confidence simulation remain companion inputs.</p>
+          <p>State-of-identity workbook updated to 17 sheets, and a new portfolio workbook now adds the relational view across tenant accounts, guests, POS staff matches, groups, enterprise apps, Conditional Access, licenses, shared/non-person risk, source freshness, and blockers.</p>
         </div>
         <div class="timeline-step done">
           <div class="when">Complete · 2026-05-13</div>
@@ -1732,9 +1733,9 @@ figure figcaption {
           <p>BCC cleanest, TLL largest lift (live Mindbody → Entra is the breakthrough), FN most fraught. One interactive session per tenant for all HIGH-confidence cells.</p>
         </div>
         <div class="timeline-step">
-          <div class="when">Pending · parallel</div>
-          <h5>POS staff ID crosswalk validation</h5>
-          <p>Confirm Zenoti employeeuniqueid / employeeid and Mindbody trainerid / staffproviderid flow correctly into ext_attr_pos_id during the backfill. Payroll/HRIS systems remain out of scope for franchise RBAC.</p>
+          <div class="when">Partial · 2026-05-14</div>
+          <h5>Final portfolio truth package — built with explicit blockers</h5>
+          <p>Mindbody refreshed successfully. Portfolio workbook now includes guests, POS matches, groups, enterprise apps, Conditional Access, license assignments, shared-account risk, and source freshness. Remaining blockers: Entra refresh, Groups-Audit with DCE, Cross-Tenant full refresh, MFA consent, approved license price table, and FN/BCC enterprise-app token remediation.</p>
         </div>
       </div>
     </div>
@@ -1749,7 +1750,7 @@ figure figcaption {
           Sources: Microsoft Graph audit across 5 tenants, Zenoti S3 staging, the live Mindbody SQL Server, Cross-Tenant-Utility, SharePoint sweep, signature audit, FBC master list, and brand role documentation. Franchise identity matching uses POS staff identifiers where available; payroll rosters are not franchise identity systems. Confidence model: HIGH / MEDIUM / LOW / NONE per attribute per identity.
           <div class="companion">
             <strong>Companion workbook</strong><br>
-            The internal Excel companion — <em>freshdesk-oracle/docs/state-of-identity.xlsx</em> — carries 17 sheets: 10 presentation tabs plus B0–B6 row-level drilldowns. It includes user-level identity/POS detail and is intentionally not published on this public site.
+            Internal Excel companions now include <em>freshdesk-oracle/docs/state-of-identity.xlsx</em> plus the stakeholder package workbook <em>identity-final-truth-portfolio-2026-05-14.xlsx</em>. They include user-level identity/POS/app/license detail and are intentionally not published on this public site.
           </div>
         </div>
         <div>
