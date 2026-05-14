@@ -1,0 +1,1953 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Identity Status · HTT Brands · Phase 1 Closeout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+/* ─────────────────────────────────────────────────────────
+   DESIGN TOKENS — sourced from HTT Brands Corporate Design System
+   (Convention-Page-Build/research/htt-design-system/htt-design-tokens.css).
+   WCAG 2.2 AA compliant. Maroon/Gold brand identity.
+   ───────────────────────────────────────────────────────── */
+:root {
+  /* HTT Brands corporate palette */
+  --maroon:         #500711;
+  --maroon-dark:    #3A0509;
+  --maroon-deeper:  #280306;
+  --maroon-light:   #6B1A24;
+  --maroon-on-dark: #8B4A52;
+  --gold:         #D4AF37;
+  --gold-light:   #E8D089;
+  --gold-accessible:    #8B6914;
+  --gold-text:    #8B6914;
+  --muted-readable: #6A4B4B;
+  --badge-danger-text: #8F1028;
+  --badge-danger-bg: #F9E6EA;
+  --badge-brand-bg: #F1E6E8;
+  --accent-red:   #C41E3A;
+
+  --surface:      #FAF8F8;
+  --surface-dim:  #F5F0F0;
+  --surface-dark: #2E1A1A;
+  --surface-card: #FFFFFF;
+
+  --text:         #1A0A0A;
+  --text-secondary: #4A2F2F;
+  --text-muted:   #6B4A4A;
+  --text-faint:   #C9B5B5;
+  --text-inverse: #FAF8F8;
+
+  --rule:         #E8DEDE;
+  --rule-on-dark: rgba(212,175,55,0.18);
+
+  /* Brand-portfolio tenant colors */
+  --t-htt: #500711;
+  --t-bcc: #FF6B35;
+  --t-tll: #513350;
+  --t-fn:  #002B49;
+  --t-dce: #006B5E;
+
+  /* Semantic */
+  --danger:      #C41E3A;
+  --danger-soft: rgba(196,30,58,0.10);
+  --brand-positive:     #500711;
+  --brand-positive-soft:rgba(80,7,17,0.10);
+
+  /* Layout */
+  --container:   1180px;
+  --section-pad: clamp(80px, 12vh, 140px);
+
+  /* Type */
+  --font-heading: 'Cardo', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-body:    'Public Sans', 'Franklin Gothic Medium', Arial, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--surface-dim); min-height: 100%; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── shared utilities ─────────────────────────────────── */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+
+.section { padding: var(--section-pad) 0; position: relative; overflow: hidden; }
+.section--cream { background: var(--surface); color: var(--text); }
+.section--dim { background: var(--surface-dim); color: var(--text); }
+.section--dark { background: var(--maroon-deeper); color: var(--text-inverse); }
+.section--brand {
+  background: linear-gradient(160deg, var(--maroon-deeper) 0%, var(--maroon-dark) 100%);
+  color: var(--text-inverse);
+}
+.section--dark h1, .section--dark h2, .section--dark h3, .section--dark h4,
+.section--brand h1, .section--brand h2, .section--brand h3, .section--brand h4 { color: #FFF; }
+
+/* Gold-gradient transition between dark and light sections */
+.section--dark + .section:not(.section--dark)::before,
+.section:not(.section--dark) + .section--dark::before,
+.section--brand + .section:not(.section--brand)::before,
+.section:not(.section--brand) + .section--brand::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, var(--gold) 50%, transparent 95%);
+  opacity: 0.5;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  font-weight: 600;
+}
+.section--dark .label, .section--brand .label { color: var(--gold-light); }
+
+/* ── document edge frame ──────────────────────────────── */
+.doc {
+  max-width: 1280px;
+  margin: 32px auto 80px;
+  background: var(--surface);
+  box-shadow: 0 1px 0 rgba(26,10,10,0.04), 0 32px 80px -40px rgba(40,3,6,0.4);
+  border: 1px solid rgba(212,175,55,0.18);
+}
+
+/* ── masthead ─────────────────────────────────────────── */
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  padding: 32px 0 28px;
+  text-align: center;
+}
+.masthead-logo {
+  height: 36px;
+  width: auto;
+  margin: 0 auto 12px;
+  display: block;
+}
+.masthead-title {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.masthead-date {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--muted-readable);
+  margin-top: 6px;
+}
+
+/* ── portfolio strip ──────────────────────────────────── */
+.portfolio-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+.portfolio-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  gap: 0;
+}
+.portfolio-strip .ps-label {
+  padding-right: 28px;
+  color: var(--gold-text);
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 400;
+  align-self: center;
+}
+.ps-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 28px;
+  border-left: 1px solid var(--rule);
+}
+.ps-brand:first-of-type { border-left: none; }
+.ps-logo { height: 22px; width: auto; flex-shrink: 0; display: inline-block; }
+@media(max-width:600px){
+  .portfolio-strip-inner{flex-wrap:wrap;gap:14px 0;padding:18px 0}
+  .portfolio-strip .ps-label{width:100%;padding-right:0;text-align:center}
+  .ps-brand{padding:0 16px}
+  .ps-logo{height:20px;max-width:110px}
+}
+
+/* ── HERO — full-bleed dark maroon ──────────────────────── */
+.hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(80,7,17,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 85% 90%, rgba(212,175,55,0.08) 0%, transparent 50%),
+    var(--maroon-deeper);
+  color: var(--text-inverse);
+  padding: clamp(96px, 14vh, 168px) 0 clamp(80px, 12vh, 140px);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 36px; left: 50%; transform: translateX(-50%);
+  width: 80px; height: 1px;
+  background: var(--gold);
+}
+.hero .label {
+  color: var(--gold);
+  display: block;
+  margin-bottom: 36px;
+}
+h1.title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(48px, 8vw, 120px);
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  margin-bottom: 36px;
+  color: #fff;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+h1.title .em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 400;
+}
+.deck {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(20px, 2.2vw, 28px);
+  color: rgba(245,245,243,0.85);
+  max-width: 760px;
+  line-height: 1.4;
+}
+.byline {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(212,175,55,0.3);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* ── section header components ────────────────────────── */
+.section-header { margin-bottom: 64px; max-width: 880px; }
+.section-header .label { display: block; margin-bottom: 18px; }
+h2.h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+h2.h2 .em { font-style: italic; color: var(--gold); }
+.section--dark h2.h2 .em, .section--brand h2.h2 .em { color: var(--gold-light); }
+.section-deck {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  max-width: 720px;
+}
+.section--dark .section-deck, .section--brand .section-deck { color: rgba(245,245,243,0.78); }
+
+/* ── lede block ───────────────────────────────────────── */
+.lede {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 64px;
+  align-items: start;
+}
+@media (max-width: 840px) { .lede { grid-template-columns: 1fr; gap: 20px; } }
+.lede .lede-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-top: 14px;
+  border-top: 1px solid var(--gold);
+}
+.lede-body p {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 1.42;
+  color: var(--text);
+  font-weight: 400;
+  font-style: normal;
+}
+.lede-body p .dropcap {
+  float: left;
+  font-family: var(--font-heading);
+  font-size: 96px;
+  line-height: 0.82;
+  margin: 6px 18px 0 0;
+  color: var(--maroon);
+  font-weight: 700;
+}
+.lede-body p .key {
+  color: var(--maroon);
+  font-style: italic;
+  font-weight: 500;
+}
+.lede-body p strong { color: var(--text); font-weight: 600; }
+
+/* ── six numbers — luxe grid on dim cream ──────────────── */
+.six {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+}
+@media (max-width: 800px) { .six { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .six { grid-template-columns: 1fr; } }
+.six-cell {
+  padding: 44px 36px 40px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.six-cell:nth-child(3n) { border-right: 0; }
+.six-cell:nth-last-child(-n+3) { border-bottom: 0; }
+@media (max-width: 800px) {
+  .six-cell { border-right: 1px solid var(--rule) !important; border-bottom: 1px solid var(--rule) !important; }
+  .six-cell:nth-child(even) { border-right: 0 !important; }
+  .six-cell:nth-last-child(-n+2) { border-bottom: 0 !important; }
+}
+.six-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid;
+}
+.six-cell.alarm .six-tag { color: var(--danger); border-color: var(--danger); }
+.six-cell.win .six-tag { color: var(--maroon); border-color: var(--gold); }
+.six-figure {
+  font-family: var(--font-heading);
+  font-size: clamp(72px, 9vw, 104px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin-bottom: 22px;
+  color: var(--text);
+}
+.six-cell.alarm .six-figure { color: var(--danger); font-style: italic; }
+.six-cell.win .six-figure { color: var(--maroon); }
+.six-figure .pct { font-size: 0.42em; vertical-align: super; line-height: 1; margin-left: 4px; color: var(--text-muted); font-style: normal; }
+.six-headline {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  margin-bottom: 12px;
+  max-width: 30ch;
+}
+.six-note {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ── pull-quote interlude — dark maroon ──────────────────── */
+.interlude { text-align: center; }
+.interlude .label {
+  display: block;
+  margin-bottom: 40px;
+  color: var(--gold);
+}
+.interlude blockquote {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #fff;
+  max-width: 24ch;
+  margin: 0 auto 48px;
+  text-wrap: balance;
+}
+.interlude blockquote .em {
+  background: linear-gradient(180deg, transparent 65%, rgba(212,175,55,0.40) 65%);
+  font-style: italic;
+}
+.interlude .attribution {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-block;
+  padding-top: 24px;
+  position: relative;
+}
+.interlude .attribution::before {
+  content: '';
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 48px; height: 1px;
+  background: var(--gold);
+}
+
+/* ── census ───────────────────────────────────────────── */
+.census-wrap {
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.census-row {
+  display: grid;
+  grid-template-columns: 2.1fr 0.55fr 0.55fr 0.55fr 0.55fr 0.55fr 0.95fr 0.65fr;
+  align-items: center;
+  padding: 24px 26px;
+  border-bottom: 1px solid var(--rule);
+  transition: background 220ms;
+  cursor: pointer;
+}
+.census-row:last-of-type { border-bottom: 0; }
+.census-row:not(.head):not(.total):focus-visible { outline: 3px solid var(--maroon); outline-offset: -3px; }
+.census-row:hover { background: rgba(212,175,55,0.04); }
+@media(max-width:720px){.census-row{min-width:860px}}
+.census-row.head {
+  background: var(--surface-dim);
+  cursor: default;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.census-row.head:hover { background: var(--surface-dim); }
+.census-row.total {
+  background: var(--surface-dim);
+  cursor: default;
+  border-top: 2px solid var(--gold);
+}
+.census-row.total:hover { background: var(--surface-dim); }
+.tenant-name-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text);
+  text-align: center;
+}
+.tenant-logo {
+  height: 24px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  margin: 0 auto;
+}
+.tenant-brand-name { display: none; }
+.tenant-name-meta {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-align: center;
+}
+.census-row .col {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.cov {
+  display: inline-block;
+  padding: 4px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  border: 1px solid currentColor;
+}
+.cov.alarm { background: var(--badge-danger-bg); color: var(--badge-danger-text); }
+.cov.mid   { background: #FBF4DC; color: var(--gold-accessible); }
+.cov.ok    { background: var(--badge-brand-bg); color: var(--maroon); }
+.cov.zero  { color: var(--muted-readable); font-style: italic; border-color: var(--rule); }
+.census-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--gold-accessible);
+  color: var(--gold-accessible);
+  background: #FBF4DC;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  justify-self: end;
+  min-width: 92px;
+}
+.census-action .chev {
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 180ms ease;
+}
+.census-row[aria-expanded="true"] .census-action {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+}
+.census-row[aria-expanded="true"] .census-action .chev { transform: rotate(225deg) translateY(-1px); }
+.census-row:not(.head):not(.total):hover .census-action { box-shadow: 0 0 0 2px rgba(139,105,20,0.12); }
+
+.census-detail {
+  background: var(--surface-dim);
+  padding: 0 26px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 380ms cubic-bezier(0.22,1,0.36,1), padding 280ms;
+  border-bottom: 1px solid var(--rule);
+}
+.census-detail.open { max-height: 700px; padding: 32px 26px 36px; }
+.detail-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+@media (max-width: 700px) { .detail-grid { grid-template-columns: 1fr; gap: 20px; } }
+.detail-stat {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.detail-stat strong { color: var(--text); font-weight: 700; font-style: italic; }
+.detail-stat .label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gold-accessible);
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+.attr-mini {
+  display: grid;
+  grid-template-columns: 100px 1fr 44px;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.attr-mini .l { color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; font-size: 10px; }
+.attr-mini .b { height: 4px; background: rgba(26,10,10,0.08); }
+.attr-mini .b > span { display: block; height: 100%; background: var(--maroon); transition: width 700ms cubic-bezier(0.22,1,0.36,1); }
+.attr-mini.alarm .b > span { background: var(--danger); }
+.attr-mini.mid .b > span { background: var(--gold); }
+.attr-mini .v { text-align: right; color: var(--text); }
+
+/* ── 2-col prose ──────────────────────────────────────── */
+.cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  margin: 40px 0;
+}
+@media (max-width: 700px) { .cols-2 { grid-template-columns: 1fr; gap: 24px; } }
+.cols-2 p {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.cols-2 p + p { margin-top: 16px; }
+.cols-2 strong { color: var(--text); font-weight: 700; font-style: italic; }
+
+/* ── figure ───────────────────────────────────────────── */
+figure {
+  margin: 56px 0;
+  padding: 40px 40px 32px;
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+}
+figure .fig-num {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--gold-text);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+figure .fig-title {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+  line-height: 1.2;
+}
+figure .fig-deck {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+figure .chart-wrap { position: relative; height: 360px; }
+figure figcaption {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-heading);
+  line-height: 1.55;
+}
+
+/* ── today vs tomorrow ────────────────────────────────── */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  background: var(--surface-card);
+}
+@media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+.compare-panel { padding: 48px 44px; position: relative; }
+.compare-panel.tmrw { border-left: 1px solid var(--rule); }
+@media (max-width: 700px) { .compare-panel.tmrw { border-left: 0; border-top: 1px solid var(--rule); } }
+.compare-panel .label {
+  display: inline-block;
+  margin-bottom: 22px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid;
+}
+.compare-panel.today .label { color: var(--danger); border-color: var(--danger); }
+.compare-panel.tmrw .label { color: var(--maroon); border-color: var(--gold); }
+.compare-panel h4 {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.12;
+  margin-bottom: 32px;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.compare-panel ul { list-style: none; }
+.compare-panel li {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  padding-left: 32px;
+  margin-bottom: 18px;
+  position: relative;
+}
+.compare-panel li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 22px;
+  height: 1px;
+}
+.compare-panel.today li::before { background: var(--danger); }
+.compare-panel.tmrw li::before  { background: var(--maroon); }
+
+/* ── unlocks list ─────────────────────────────────────── */
+.unlocks-list {
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+}
+.unlock-item {
+  display: grid;
+  grid-template-columns: 100px 1fr 220px;
+  gap: 40px;
+  padding: 36px 40px;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.unlock-item:last-child { border-bottom: 0; }
+@media (max-width: 800px) { .unlock-item { grid-template-columns: 1fr; gap: 12px; } }
+.unlock-item .ord {
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 400;
+  color: var(--maroon);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-style: italic;
+}
+.unlock-item h4 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+.unlock-item p {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.unlock-item .meta {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.65;
+  letter-spacing: 0.05em;
+}
+@media (max-width: 800px) { .unlock-item .meta { text-align: left; } }
+.unlock-item .meta strong { color: var(--maroon); font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ── sources ──────────────────────────────────────────── */
+.source-filters {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0 36px;
+  flex-wrap: wrap;
+}
+.filter-chip {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 200ms;
+}
+.filter-chip:hover { background: var(--surface-card); border-color: var(--gold); color: var(--text); }
+.filter-chip.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+
+.sources-list {
+  background: var(--surface-card);
+  border: 1px solid var(--rule);
+}
+.source-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 28px;
+  padding: 26px 40px;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.source-item:last-child { border-bottom: 0; }
+.source-item .num {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  color: var(--gold);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1;
+}
+.source-item h5 {
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+  letter-spacing: -0.005em;
+}
+.source-item p {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.source-status {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  white-space: nowrap;
+  align-self: start;
+  border: 1px solid currentColor;
+}
+.source-status.use   { background: var(--badge-brand-bg); color: var(--maroon); }
+.source-status.new   { background: #FBF4DC; color: var(--gold-accessible); }
+.source-status.none  { background: var(--badge-danger-bg); color: var(--badge-danger-text); }
+.source-item.hidden { display: none; }
+
+/* ── timeline ─────────────────────────────────────────── */
+.timeline {
+  border-left: 1px solid var(--rule);
+  margin-left: 8px;
+  padding-left: 40px;
+}
+.timeline-step { position: relative; padding-bottom: 40px; }
+.timeline-step:last-child { padding-bottom: 0; }
+.timeline-step::before {
+  content: '';
+  position: absolute;
+  left: -47px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--gold);
+}
+.timeline-step.done::before { background: var(--gold); }
+.timeline-step .when {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.timeline-step.done .when { color: var(--text-muted); }
+.timeline-step h5 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.timeline-step p {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ── colophon — dark maroon footer ──────────────────────── */
+.colophon {
+  background: var(--maroon-deeper);
+  color: var(--text-inverse);
+  padding: 80px 0 64px;
+  position: relative;
+}
+.colophon::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, var(--gold) 50%, transparent 95%);
+  opacity: 0.4;
+}
+.colophon-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 56px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(245,245,243,0.78);
+}
+@media (max-width: 800px) { .colophon-grid { grid-template-columns: 1fr; gap: 36px; } }
+.colophon h6 {
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-weight: 400;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212,175,55,0.3);
+  display: inline-block;
+}
+.colophon a {
+  color: rgba(245,245,243,0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+  transition: all 200ms;
+}
+.colophon a:hover { color: var(--gold-light); border-color: var(--gold-light); }
+.colophon .companion {
+  background: rgba(80,7,17,0.25);
+  padding: 22px 24px;
+  margin-top: 18px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  line-height: 1.5;
+  color: #fff;
+  font-style: italic;
+  border-left: 2px solid var(--gold);
+}
+.colophon .companion strong { font-weight: 700; }
+.end-mark {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: var(--gold);
+  text-align: center;
+  letter-spacing: 0.5em;
+  margin-top: 48px;
+  font-style: italic;
+}
+
+/* ── sticky toc ───────────────────────────────────────── */
+.tocnav {
+  position: fixed;
+  right: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 10;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@media (max-width: 1480px) { .tocnav { display: none; } }
+.tocnav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 12px 6px 28px;
+  position: relative;
+  transition: color 220ms;
+}
+.tocnav a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 1px;
+  background: var(--text-faint);
+  transition: width 240ms, background 240ms;
+}
+.tocnav a:hover, .tocnav a.active { color: var(--gold-accessible); }
+.tocnav a:hover::before, .tocnav a.active::before { width: 26px; background: var(--gold); }
+
+/* ── access blockage flow ──────────────────────────────── */
+.flow-pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);background:var(--surface-card);color:var(--text)}
+@media(max-width:700px){.flow-pair{grid-template-columns:1fr}}
+.flow-panel{padding:48px 44px;position:relative;color:var(--text)}
+.flow-panel+.flow-panel{border-left:1px solid var(--rule)}
+@media(max-width:700px){.flow-panel+.flow-panel{border-left:0;border-top:1px solid var(--rule)}}
+.flow-panel .label{display:inline-block;margin-bottom:22px;padding-bottom:6px;border-bottom:1px solid}
+.flow-panel.today .label{color:var(--danger);border-color:var(--danger)}
+.flow-panel.tmrw .label{color:var(--maroon);border-color:var(--gold)}
+.flow-panel h4{font-family:var(--font-heading);font-size:28px;font-weight:400;font-style:italic;line-height:1.12;margin-bottom:32px;color:var(--text);letter-spacing:-0.015em}
+.flow-step{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--text)}
+.flow-step:last-child{border-bottom:none}
+.flow-step .step-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;font-family:var(--font-body)}
+.flow-step .step-icon svg { width: 20px; height: 20px; }
+.today .flow-step .step-icon{background:var(--danger-soft);color:var(--danger)}
+.tmrw .flow-step .step-icon{background:var(--brand-positive-soft);color:var(--maroon)}
+.flow-step .step-text{flex:1}
+.flow-step .step-text .step-title{font-family:var(--font-heading);font-weight:700;margin-bottom:2px;font-size:15px;color:var(--text)}
+.flow-step .step-text .step-desc{font-size:12px;color:var(--text-secondary);line-height:1.45;font-family:var(--font-body)}
+.flow-badge{font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;padding:4px 10px;border-radius:4px;white-space:nowrap;flex-shrink:0;border:1px solid currentColor}
+.flow-badge.bad{background:var(--badge-danger-bg);color:var(--badge-danger-text)}
+.flow-badge.ok{background:var(--badge-brand-bg);color:var(--maroon)}
+@media(max-width:420px){
+  .flow-panel{padding:40px 32px}
+  .flow-step{display:grid;grid-template-columns:36px 1fr;grid-template-areas:"icon text" "icon badge";align-items:start;gap:8px 14px}
+  .flow-step .step-icon{grid-area:icon}
+  .flow-step .step-text{grid-area:text;min-width:0}
+  .flow-badge{grid-area:badge;justify-self:start;margin-top:2px}
+}
+
+/* ── six blockages grid ─────────────────────────────── */
+.blockage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--surface-card);border:1px solid var(--rule);color:var(--text)}
+@media(max-width:800px){.blockage-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.blockage-grid{grid-template-columns:1fr}}
+.block-cell{padding:36px 32px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.block-cell:nth-child(3n){border-right:0}
+.block-cell:nth-last-child(-n+3){border-bottom:0}
+@media(max-width:800px){.block-cell{border-right:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)!important}.block-cell:nth-child(even){border-right:0!important}.block-cell:nth-last-child(-n+2){border-bottom:0!important}}
+.block-cell .block-emoji{margin-bottom:12px;display:block;color:var(--maroon)}
+.block-cell .block-emoji svg{width:28px;height:28px}
+.block-cell h5{font-family:var(--font-heading);font-size:18px;font-weight:700;margin-bottom:4px;line-height:1.25}
+.block-cell .block-today{color:var(--danger);font-family:var(--font-heading);font-size:13px;line-height:1.55;margin-bottom:6px;font-style:italic}
+.block-cell .block-tmrw{color:var(--maroon);font-family:var(--font-heading);font-size:13px;line-height:1.55;font-style:italic}
+.block-cell .block-pill{font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.10em;text-transform:uppercase;padding:4px 10px;border-radius:4px;display:inline-block;margin-top:8px;border:1px solid currentColor}
+.block-cell .pill-bad{background:var(--badge-danger-bg);color:var(--badge-danger-text)}
+.block-cell .pill-ok{background:var(--badge-brand-bg);color:var(--maroon)}
+
+/* ── signature audit cards ──────────────────────────── */
+.sig-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--rule);background:var(--surface-card)}
+@media(max-width:900px){.sig-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.sig-grid{grid-template-columns:1fr 1fr}}
+.sig-cell{padding:32px 24px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.sig-cell:nth-child(5n){border-right:0}
+.sig-cell:nth-last-child(-n+5){border-bottom:0}
+@media(max-width:900px){.sig-cell{border-right:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)!important}.sig-cell:nth-child(3n){border-right:0!important}.sig-cell:nth-last-child(-n+3){border-bottom:0!important}}
+.sig-cell .sig-code{font-family:var(--font-body);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-accessible);margin-bottom:12px}
+.sig-cell .sig-num{font-family:var(--font-heading);font-size:40px;font-weight:400;line-height:1;margin-bottom:4px;color:var(--text)}
+.sig-cell .sig-label{font-family:var(--font-body);font-size:11px;color:var(--text-muted);margin-bottom:16px}
+.sig-metric{display:flex;justify-content:space-between;font-family:var(--font-body);font-size:11px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.sig-metric:last-child{border-bottom:none}
+.sig-metric .ml{color:var(--text-muted)}
+.sig-metric .mv{font-variant-numeric:tabular-nums;font-weight:500}
+.sig-metric .mv.bad{color:var(--danger)}
+.sig-metric .mv.mid{color:var(--gold-accessible)}
+.sig-metric .mv.ok{color:var(--maroon)}
+
+</style>
+</head>
+<body>
+
+<nav class="tocnav" id="tocnav">
+  <a href="#exec" class="active">01 — Summary</a>
+  <a href="#census">02 — Census</a>
+  <a href="#findings">03 — Findings</a>
+  <a href="#tomorrow">04 — Tomorrow</a>
+  <a href="#blockage">05 — Blockage</a>
+  <a href="#signatures">06 — Signatures</a>
+  <a href="#unlocks">07 — Unlocks</a>
+  <a href="#sources">08 — Sources</a>
+  <a href="#next">09 — What's Next</a>
+</nav>
+
+<main class="doc" id="main-content">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="container">
+      <img class="masthead-logo" src="logos/htt-maroon.png" alt="Head To Toe Brands" />
+      <p class="masthead-title">Identity Status · Phase 1 Closeout</p>
+      <p class="masthead-date">Audit 2026-05-13 · Signatures 2026-05-14</p>
+    </div>
+  </header>
+
+  <!-- PORTFOLIO STRIP -->
+  <div class="portfolio-strip">
+    <div class="container portfolio-strip-inner">
+      <span class="ps-label">Identity Portfolio</span>
+      <span class="ps-brand"><img class="ps-logo" src="logos/htt-maroon.png" alt="HTT" /></span>
+      <span class="ps-brand"><img class="ps-logo" src="logos/bcc-orange.png" alt="Bishops" /></span>
+      <span class="ps-brand"><img class="ps-logo" src="logos/tll-amethyst.png" alt="Lash Lounge" /></span>
+      <span class="ps-brand"><img class="ps-logo" src="logos/fn-navy.png" alt="Frenchies" /></span>
+      <span class="ps-brand"><img class="ps-logo" src="logos/dce-royal-gold.png" alt="Delta Crown" /></span>
+    </div>
+  </div>
+
+  <!-- HERO — dark maroon full-bleed -->
+  <section class="hero">
+    <div class="container">
+      <span class="label">Identity Status · Phase 1 Closeout</span>
+      <h1 class="title">Who is who, <span class="em">honestly.</span></h1>
+      <p class="deck">A census of 1,112 humans across five Microsoft Entra tenants, what we know about them today, and what becomes possible the day after the identity backfill fires.</p>
+      <div class="byline">
+        <div>Tyler Granlund<span style="color:rgba(245,245,243,0.4);padding:0 8px;">·</span>IT Systems &amp; Infrastructure<span style="color:rgba(245,245,243,0.4);padding:0 8px;">·</span>HTT Brands</div>
+        <div>Audit 2026-05-13<span style="color:rgba(245,245,243,0.4);padding:0 8px;">·</span>Signatures 2026-05-14</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEDE — cream -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="lede">
+        <div class="lede-label">Standfirst</div>
+        <div class="lede-body">
+          <p>
+            <span class="dropcap">F</span>or eighteen months the team has pointed at the same answer to the same question: <strong>who is this person and what should they have access to?</strong> The answer was always a guess. This audit replaces the guess with a number. The number is not flattering today. After the <span class="key">identity backfill</span> — writing the audited attributes back into Microsoft Entra so they become operational — the question stops needing to be asked.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01 — SIX NUMBERS — dim cream -->
+  <section id="exec" class="section section--dim">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Section 01 · Summary</span>
+        <h2 class="h2">Six numbers, <span class="em">six conclusions.</span></h2>
+        <p class="section-deck">A snapshot of what the audit found. Three are alarms. Three are opportunities.</p>
+      </header>
+
+      <div class="six">
+        <div class="six-cell alarm">
+          <div class="six-tag">Alarm · 01</div>
+          <div class="six-figure">0<span class="pct">%</span></div>
+          <div class="six-headline">Extension attributes populated across all five tenants</div>
+          <div class="six-note">No dynamic groups. No attribute-driven RBAC. Every routing rule is a hardcoded WHERE clause.</div>
+        </div>
+        <div class="six-cell alarm">
+          <div class="six-tag">Alarm · 02</div>
+          <div class="six-figure">95<span class="pct">%</span></div>
+          <div class="six-headline">Of TLL accounts carry no title in Entra, even though Mindbody has the data</div>
+          <div class="six-note">512 humans · 487 attribute-less in Entra · 1,949 staff records waiting in the live Mindbody pipeline.</div>
+        </div>
+        <div class="six-cell alarm">
+          <div class="six-tag">Alarm · 03</div>
+          <div class="six-figure">0<span class="pct">%</span></div>
+          <div class="six-headline">POS staff IDs are 0% written into Entra today</div>
+          <div class="six-note">Zenoti and Mindbody carry the useful franchise staff identifiers. Payroll rosters are not franchise identity systems and should not drive RBAC.</div>
+        </div>
+        <div class="six-cell win">
+          <div class="six-tag">Opportunity · 01</div>
+          <div class="six-figure">73</div>
+          <div class="six-headline">Signature-enrichment candidates ready to close gaps Entra doesn't fill</div>
+          <div class="six-note">1–2 hours to harvest. Closes 10–13 of the 14 corporate-no-title gaps to HIGH confidence.</div>
+        </div>
+        <div class="six-cell win">
+          <div class="six-tag">Opportunity · 02</div>
+          <div class="six-figure">36</div>
+          <div class="six-headline">Identity discrepancies — people advertising titles Entra doesn't have</div>
+          <div class="six-note">Reviewable today. Each goes to the Discrepancy Analyzer queue as a proposal, never an overwrite.</div>
+        </div>
+        <div class="six-cell win">
+          <div class="six-tag">Opportunity · 03</div>
+          <div class="six-figure">251</div>
+          <div class="six-headline">Cross-brand duplicate identities surfaced for consolidation</div>
+          <div class="six-note">$4K–$44K/yr potential license savings · one human, one Entra identity.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE — dark maroon interlude -->
+  <section class="section section--dark interlude">
+    <div class="container">
+      <span class="label">A Central Finding</span>
+      <blockquote>
+        Identity in this ecosystem isn't broken because someone broke it. It's empty <span class="em">because no one was asked to fill it in</span>.
+      </blockquote>
+      <div class="attribution">Phase 1 Audit · 2026·05·13</div>
+    </div>
+  </section>
+
+  <!-- SECTION 02 — CENSUS — cream -->
+  <section id="census" class="section section--cream">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Section 02 · Census</span>
+        <h2 class="h2">A census of <span class="em">five tenants.</span></h2>
+        <p class="section-deck">Active humans, attribute coverage, POS overlay. Use the Details control on any tenant row to expand what the audit found and what the backfill changes.</p>
+      </header>
+
+      <div class="census-wrap" role="region" aria-label="Tenant census table" tabindex="0">
+        <div id="census-table">
+          <div class="census-row head" role="row">
+            <div>Tenant</div>
+            <div>Active</div>
+            <div>Title</div>
+            <div>Dept</div>
+            <div>Manager</div>
+            <div>Ext attrs</div>
+            <div>POS overlay</div>
+            <div>Details</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 — FINDINGS — dim cream -->
+  <section id="findings" class="section section--dim">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Section 03 · Findings</span>
+        <h2 class="h2">What the audit <span class="em">surfaced.</span></h2>
+        <p class="section-deck">Beyond the headline numbers, four findings shape the work ahead.</p>
+      </header>
+
+      <div class="cols-2">
+        <p><strong>The Lash Lounge is the biggest transformation opportunity in the program.</strong> Only 5% of its 512 active members carry a title in Entra. The data exists — the live Mindbody SQL Server pipeline we queried for this audit returned 1,949 staff records across 169 studios, complete with role, studio assignment, owner flag, and active/terminated status. Nothing has ever flowed those attributes from Mindbody back into Entra. The day the identity backfill fires, TLL becomes the largest single attribute lift in the portfolio.</p>
+        <p><strong>Bishops Cuts/Color is the lone bright spot on standard attributes</strong> at 89% titled and 83% departmented — the only tenant with both above 70%. BCC's earlier discipline around HR-tagged provisioning is what good looks like. The question for the rest of the portfolio is how to back-fill three years of operational hygiene without three years of work.</p>
+      </div>
+
+      <div class="cols-2">
+        <p><strong>Email signatures hold what Entra forgot.</strong> A scan of 1,112 mailboxes found 532 with signatures and produced 73 candidates where the signature carries a title Entra doesn't. A 1–2 hour signature-scrape pass closes 10–13 of the 14 corporate-no-title gaps to HIGH confidence — the single highest-leverage free move in this entire effort.</p>
+        <p><strong>36 identity discrepancies need a human eye.</strong> These are accounts where the signature says one job and Entra says another. Some are stale (someone got promoted; IT didn't get the memo). Some are intentional (a more public-facing title). The Identity Discrepancy Analyzer surfaces these as proposals, never silently overwrites.</p>
+      </div>
+
+      <figure>
+        <div class="fig-num">Figure 01</div>
+        <div class="fig-title">Attribute coverage by tenant</div>
+        <div class="fig-deck">Title, department, and manager coverage as percentages of active members per tenant.</div>
+        <div class="chart-wrap"><canvas id="chart-coverage" role="img" aria-label="Bar chart of title, department, and manager attribute coverage by tenant" aria-describedby="chart-coverage-summary"></canvas></div>
+        <table id="chart-coverage-summary" class="sr-only">
+          <caption>Attribute coverage by tenant</caption>
+          <thead><tr><th>Tenant</th><th>Title coverage</th><th>Department coverage</th><th>Manager coverage</th></tr></thead>
+          <tbody>
+            <tr><td>HTT</td><td>20%</td><td>20%</td><td>8%</td></tr>
+            <tr><td>BCC</td><td>89%</td><td>83%</td><td>10%</td></tr>
+            <tr><td>FN</td><td>72%</td><td>12%</td><td>2%</td></tr>
+            <tr><td>TLL</td><td>5%</td><td>5%</td><td>4%</td></tr>
+            <tr><td>DCE</td><td>76%</td><td>76%</td><td>5%</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Source: Get-MultiTenantUserAudit.ps1 run 2026-05-13. Active members only; excludes guests, service principals, and shared mailboxes. TLL POS data from the live Mindbody SQL Server (1,949 staff / 169 studios); BCC and FN from Zenoti S3 staging.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="fig-num">Figure 02</div>
+        <div class="fig-title">Confidence distribution — HTT corporate baseline</div>
+        <div class="fig-deck">Per-attribute confidence ratings before and after the proposed enrichment passes.</div>
+        <div class="chart-wrap"><canvas id="chart-confidence" role="img" aria-label="Doughnut chart comparing HTT confidence distribution today versus after enrichment" aria-describedby="chart-confidence-summary"></canvas></div>
+        <table id="chart-confidence-summary" class="sr-only">
+          <caption>HTT corporate confidence distribution before and after enrichment</caption>
+          <thead><tr><th>Confidence tier</th><th>Today</th><th>After enrichment</th></tr></thead>
+          <tbody>
+            <tr><td>HIGH — auto-write</td><td>40%</td><td>78%</td></tr>
+            <tr><td>MEDIUM — verify</td><td>5%</td><td>5%</td></tr>
+            <tr><td>LOW — propose</td><td>20%</td><td>10%</td></tr>
+            <tr><td>NONE — manual</td><td>35%</td><td>7%</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Source: build-htt-simulation.py run 2026-05-13 19:59. HTT corporate (59 staff × 12 attributes = 708 cells). Projected post-enrichment numbers assume the signature scrape, FBC list cross-validation, org-chart validation, and POS-system crosswalks all land.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 04 — TODAY VS TOMORROW — cream -->
+  <section id="tomorrow" class="section section--cream">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Section 04 · Tomorrow</span>
+        <h2 class="h2">Today, and the <span class="em">day after the backfill.</span></h2>
+        <p class="section-deck">The contrast is sharper than any toggle could capture. Not aspirations — what the data, fully written into Entra, makes operational.</p>
+      </header>
+
+      <div class="compare">
+        <div class="compare-panel today">
+          <div class="label">As of 2026-05-13</div>
+          <h4>Identity, today.</h4>
+          <ul>
+            <li>Brand inferred from a UPN domain, location from a CSV import, FBC from a manual selector</li>
+            <li>Group membership maintained by hand — every brand transition is a ticket</li>
+            <li>Cross-tenant users have 2–5 separate Entra identities and pay for licenses on each</li>
+            <li>Escalation routing is hardcoded — "MBO + Lash Lounge" is a string in escalation.ts</li>
+            <li>Identity drift goes unnoticed until someone notices a wrong-team Slack message</li>
+          </ul>
+        </div>
+        <div class="compare-panel tmrw">
+          <div class="label">Day after backfill</div>
+          <h4>Identity, tomorrow.</h4>
+          <ul>
+            <li>Every account carries brand, role_tier, location, FBC, units_owned as Entra attributes</li>
+            <li>14 dynamic groups derive membership from attributes — drift becomes auto-correcting</li>
+            <li>Cross-brand humans collapse to one Entra identity with a multi-brand attribute</li>
+            <li>Routing matrix reads attributes at sign-in — new escalation profile is a row insert</li>
+            <li>Discrepancy Analyzer surfaces drift the night it appears and resolves it with the next nightly backfill</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05 — ACCESS BLOCKAGE — dark maroon -->
+  <section id="blockage" class="section section--dark">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Section 05 · Access Blockage</span>
+        <h2 class="h2">Blocked, <span class="em">by default.</span></h2>
+        <p class="section-deck">When a new salon manager joins, they need SharePoint folders, Teams channels, distribution groups, FBC routing, and license assignment. Today, every single one is a manual IT intervention.</p>
+      </header>
+
+      <div class="flow-pair">
+        <div class="flow-panel today">
+          <div class="label">As of 2026-05-14</div>
+          <h4>How access happens today.</h4>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+            <div class="step-text"><div class="step-title">Franchisee emails IT</div><div class="step-desc">"Can you add Maria to Bishops Austin team and the SharePoint?"</div></div>
+            <span class="flow-badge bad">MANUAL</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div>
+            <div class="step-text"><div class="step-title">IT creates a ticket</div><div class="step-desc">Ticket sits in queue. Average response: 2-3 business days.</div></div>
+            <span class="flow-badge bad">WAIT</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <div class="step-text"><div class="step-title">IT looks up the right groups</div><div class="step-desc">Which SharePoint? Which Teams channel? Which FBC? No attribute says. Guesswork.</div></div>
+            <span class="flow-badge bad">GUESS</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></div>
+            <div class="step-text"><div class="step-title">Manual group adds (4-6 groups)</div><div class="step-desc">Brand group. Location group. Role group. FBC group. Each one manually added in Entra admin center.</div></div>
+            <span class="flow-badge bad">CLICK</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div class="step-text"><div class="step-title">SharePoint permission inheritance broken</div><div class="step-desc">Permissions don't inherit from site. Subfolders need individual adds. One miss = no access.</div></div>
+            <span class="flow-badge bad">BROKEN</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="step-text"><div class="step-title">License assigned by habit</div><div class="step-desc">E5? Business Basic? Nobody knows what this person needs. Default to the most expensive.</div></div>
+            <span class="flow-badge bad">WASTE</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+            <div class="step-text"><div class="step-title">No audit trail, no verification</div><div class="step-desc">Was it done right? No way to check. Drift accumulates. Leavers keep access.</div></div>
+            <span class="flow-badge bad">DRIFT</span>
+          </div>
+        </div>
+
+        <div class="flow-panel tmrw">
+          <div class="label">Day after backfill</div>
+          <h4>How access flows tomorrow.</h4>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+            <div class="step-text"><div class="step-title">Franchisee fills onboarding form</div><div class="step-desc">Brand portal form: name, email, location, role. Structured data from the start.</div></div>
+            <span class="flow-badge ok">INTAKE</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div class="step-text"><div class="step-title">Entra account created with attributes</div><div class="step-desc">ext_brand=BCC, ext_location=Austin, ext_role_tier=Manager. Set at creation.</div></div>
+            <span class="flow-badge ok">AUTO</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></div>
+            <div class="step-text"><div class="step-title">Dynamic groups fire instantly</div><div class="step-desc">DG-Brand-BCC. DG-Loc-Austin. DG-Role-Manager. All populate from attributes.</div></div>
+            <span class="flow-badge ok">INSTANT</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></div>
+            <div class="step-text"><div class="step-title">Teams, SharePoint, SaaS materialize</div><div class="step-desc">Group membership drives access. Bishops Austin channel, brand resources, FBC queue &mdash; all automatic.</div></div>
+            <span class="flow-badge ok">DERIVED</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.3 9.3"/><path d="m15.2 7.8 2 2"/><path d="m18.5 11.5 2 2"/></svg></div>
+            <div class="step-text"><div class="step-title">SharePoint inherits from group</div><div class="step-desc">Permission inheritance restored. Site access = group membership. No subfolder fixes.</div></div>
+            <span class="flow-badge ok">INHERITED</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="step-text"><div class="step-title">License by role tier</div><div class="step-desc">Manager = E5. Employee = Business Basic. No guessing. Attribute decides.</div></div>
+            <span class="flow-badge ok">RIGHT-SIZED</span>
+          </div>
+          <div class="flow-step">
+            <div class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div>
+            <div class="step-text"><div class="step-title">Full audit trail, self-correcting</div><div class="step-desc">ext_audit_version tracks every write-back. Nightly discrepancy check. Leaver removes groups automatically.</div></div>
+            <span class="flow-badge ok">AUDITED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05b — SIX BLOCKAGES — cream -->
+  <section class="section section--cream">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Six Specific Blockages</span>
+        <h2 class="h2">Where access <span class="em">breaks down.</span></h2>
+        <p class="section-deck">Each one is a place where a franchisee or staff member cannot do their job because the system can&rsquo;t give them access without a human in the loop.</p>
+      </header>
+
+      <div class="blockage-grid">
+        <div class="block-cell">
+          <span class="block-emoji"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.3-.5l-2.1-1.6A2 2 0 0 0 7.7 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+          <h5>SharePoint permission inheritance is broken</h5>
+          <div class="block-today">Subfolders don&rsquo;t inherit from parent sites. Every new hire needs manual permission adds at the folder level. IT doesn&rsquo;t know which folders exist.</div>
+          <div class="block-tmrw">Group membership drives SharePoint access. DG-Brand-BCC gets brand site access. Inheritance restored. One group add = full access tree.</div>
+          <span class="block-pill pill-bad">BROKEN INHERITANCE</span> <span class="block-pill pill-ok">GROUP-DRIVEN</span>
+        </div>
+        <div class="block-cell">
+          <span class="block-emoji"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+          <h5>Teams channels require manual adds</h5>
+          <div class="block-today">IT searches for the channel, finds the right team, adds the user manually. 5-10 clicks per channel. Miss one? They&rsquo;re in the brand channel but not the location channel.</div>
+          <div class="block-tmrw">Dynamic group DG-Loc-Austin automatically includes the user. Channel membership = group membership. No clicks.</div>
+          <span class="block-pill pill-bad">MANUAL ADD</span> <span class="block-pill pill-ok">GROUP = CHANNEL</span>
+        </div>
+        <div class="block-cell">
+          <span class="block-emoji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.3 9.3"/><path d="m15.2 7.8 2 2"/><path d="m18.5 11.5 2 2"/></svg></span>
+          <h5>License assignment is guesswork</h5>
+          <div class="block-today">Default: give everyone E5 &ldquo;just in case.&rdquo; At $36/user/month, that&rsquo;s $432/year per over-licensed user. 251 cross-brand duplicates multiply the waste.</div>
+          <div class="block-tmrw">ext_role_tier drives license SKU. Manager = E5. Employee = Business Basic. Right-sized from day one.</div>
+          <span class="block-pill pill-bad">OVER-LICENSED</span> <span class="block-pill pill-ok">TIER-RIGHT-SIZED</span>
+        </div>
+        <div class="block-cell">
+          <span class="block-emoji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+          <h5>FBC routing has no source of truth</h5>
+          <div class="block-today">The mapping lives in a spreadsheet, a legacy import script, and institutional knowledge. When a salon changes FBC, IT updates three places.</div>
+          <div class="block-tmrw">ext_fbc_upn written to Entra from the Master FBC List. Salon changes FBC = attribute update = routing update. One system, one truth.</div>
+          <span class="block-pill pill-bad">SPREADSHEET</span> <span class="block-pill pill-ok">ATTRIBUTE-DRIVEN</span>
+        </div>
+        <div class="block-cell">
+          <span class="block-emoji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+          <h5>Leaver access isn&rsquo;t revoked</h5>
+          <div class="block-today">IT disables the Entra account. But group memberships persist. SharePoint permissions persist. License consumption persists. The Analyzer finds gaps but doesn&rsquo;t fix them.</div>
+          <div class="block-tmrw">Dynamic groups remove membership when attributes change. Disable account = groups evaporate. License reclaims automatically. Self-correcting.</div>
+          <span class="block-pill pill-bad">DRIFT</span> <span class="block-pill pill-ok">SELF-CORRECTING</span>
+        </div>
+        <div class="block-cell">
+          <span class="block-emoji"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <h5>Cross-brand identity is fragmented</h5>
+          <div class="block-today">A franchise owner in TLL, BCC, and FN has 3 separate Entra accounts. 3 licenses. 3 group memberships. Nobody sees the full picture.</div>
+          <div class="block-tmrw">One Entra identity in HTT parent. ext_brands_owned = &ldquo;TLL,BCC,FN&rdquo;. Dynamic groups in each tenant derive from the attribute. One license. Full visibility.</div>
+          <span class="block-pill pill-bad">3 ACCOUNTS</span> <span class="block-pill pill-ok">1 IDENTITY</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06 — SIGNATURE AUDIT — dim cream -->
+  <section id="signatures" class="section section--dim">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Section 06 &middot; Email Signature Audit</span>
+        <h2 class="h2">What people say <span class="em">about themselves.</span></h2>
+        <p class="section-deck">1,112 mailboxes scanned across 5 tenants. 532 with signatures. 73 enrichment candidates &mdash; people whose signature has a title Entra doesn&rsquo;t. 36 discrepancies &mdash; people telling the world a different job than what IT has.</p>
+      </header>
+
+      <div class="sig-grid">
+        <div class="sig-cell">
+          <div class="sig-code">HTT &middot; 229 users</div>
+          <div class="sig-num">31</div>
+          <div class="sig-label">with signatures</div>
+          <div class="sig-metric"><span class="ml">Enrichment candidates</span><span class="mv">2</span></div>
+          <div class="sig-metric"><span class="ml">Title mismatches</span><span class="mv mid">8</span></div>
+          <div class="sig-metric"><span class="ml">No sent items</span><span class="mv">178</span></div>
+          <div class="sig-metric"><span class="ml">Missing phone</span><span class="mv bad">15</span></div>
+          <div class="sig-metric"><span class="ml">Missing title in sig</span><span class="mv mid">14</span></div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-code">BCC &middot; 160 users</div>
+          <div class="sig-num">105</div>
+          <div class="sig-label">with signatures</div>
+          <div class="sig-metric"><span class="ml">Enrichment candidates</span><span class="mv">1</span></div>
+          <div class="sig-metric"><span class="ml">Title mismatches</span><span class="mv bad">14</span></div>
+          <div class="sig-metric"><span class="ml">No sent items</span><span class="mv">32</span></div>
+          <div class="sig-metric"><span class="ml">Missing phone</span><span class="mv bad">54</span></div>
+          <div class="sig-metric"><span class="ml">Missing title in sig</span><span class="mv bad">49</span></div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-code">FN &middot; 149 users</div>
+          <div class="sig-num">92</div>
+          <div class="sig-label">with signatures</div>
+          <div class="sig-metric"><span class="ml">Enrichment candidates</span><span class="mv">3</span></div>
+          <div class="sig-metric"><span class="ml">Title mismatches</span><span class="mv bad">13</span></div>
+          <div class="sig-metric"><span class="ml">No sent items</span><span class="mv">46</span></div>
+          <div class="sig-metric"><span class="ml">Missing phone</span><span class="mv mid">38</span></div>
+          <div class="sig-metric"><span class="ml">Missing title in sig</span><span class="mv bad">37</span></div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-code">TLL &middot; 512 users</div>
+          <div class="sig-num">302</div>
+          <div class="sig-label">with signatures</div>
+          <div class="sig-metric"><span class="ml">Enrichment candidates</span><span class="mv ok">67</span></div>
+          <div class="sig-metric"><span class="ml">Title mismatches</span><span class="mv">0</span></div>
+          <div class="sig-metric"><span class="ml">No sent items</span><span class="mv">96</span></div>
+          <div class="sig-metric"><span class="ml">Missing phone</span><span class="mv bad">113</span></div>
+          <div class="sig-metric"><span class="ml">Missing title in sig</span><span class="mv bad">117</span></div>
+        </div>
+        <div class="sig-cell">
+          <div class="sig-code">DCE &middot; 62 users</div>
+          <div class="sig-num">2</div>
+          <div class="sig-label">with signatures</div>
+          <div class="sig-metric"><span class="ml">Enrichment candidates</span><span class="mv">0</span></div>
+          <div class="sig-metric"><span class="ml">Title mismatches</span><span class="mv">1</span></div>
+          <div class="sig-metric"><span class="ml">No sent items</span><span class="mv bad">58</span></div>
+          <div class="sig-metric"><span class="ml">Missing phone</span><span class="mv">0</span></div>
+          <div class="sig-metric"><span class="ml">Missing title in sig</span><span class="mv">0</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 07 — UNLOCKS — dim cream -->
+  <section id="unlocks" class="section section--dim">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Section 07 · Unlocks</span>
+        <h2 class="h2">What the backfill <span class="em">makes possible.</span></h2>
+        <p class="section-deck">Each item below is currently impossible. None requires new code in the Hub — they require the schema to land and the identity backfill to run.</p>
+      </header>
+
+      <div class="unlocks-list">
+        <div class="unlock-item">
+          <div class="ord">I.</div>
+          <div>
+            <h4>Dynamic groups, fourteen of them, auto-populated.</h4>
+            <p>Every membership derives from the same five Entra attributes. Teams, SharePoint, SaaS access, Conditional Access policies — all driven by brand × role × location, all kept in sync by Entra itself.</p>
+          </div>
+          <div class="meta"><strong>14 groups</strong>5 attributes drive every one</div>
+        </div>
+        <div class="unlock-item">
+          <div class="ord">II.</div>
+          <div>
+            <h4>Ticket routing as configuration, not code.</h4>
+            <p>Today's escalation profiles live as hardcoded WHERE clauses in escalation.ts. Tomorrow each profile is a row in a routing-rules table that reads attributes off the requester. The Megan / MSP escalation, the FBC auto-watch, the General Escalation Portal — all unblocked.</p>
+          </div>
+          <div class="meta"><strong>One-line config</strong>per new escalation profile</div>
+        </div>
+        <div class="unlock-item">
+          <div class="ord">III.</div>
+          <div>
+            <h4>FBC Portal auto-detects the FBC.</h4>
+            <p>The manual FBC selector disappears the day ext_fbc_upn populates. Jennifer Gregory, Veronica England, Akilah Lee, JJ each see only their queue — scoped automatically, no env-var per-pilot config.</p>
+          </div>
+          <div class="meta"><strong>~156 TLL salons</strong>auto-mapped to their FBC</div>
+        </div>
+        <div class="unlock-item">
+          <div class="ord">IV.</div>
+          <div>
+            <h4>Multi-Unit Owners classify themselves.</h4>
+            <p>ext_units_owned ≥ 2 auto-promotes to Multi-Unit Owner. ext_brands_owned spanning more than one brand triggers consolidation review. No spreadsheet pass. No human classification call.</p>
+          </div>
+          <div class="meta"><strong>251 candidates</strong>triaged automatically</div>
+        </div>
+        <div class="unlock-item">
+          <div class="ord">V.</div>
+          <div>
+            <h4>RBAC moves out of env vars.</h4>
+            <p>Today GLOBAL_ADMIN_USERS and ROLE_ASSIGNMENTS are hand-edited JSON in Azure App Settings. Tomorrow permissions resolve from Entra groups derived from attributes — versioned, audited, recoverable.</p>
+          </div>
+          <div class="meta"><strong>Persona × tier</strong>both Entra-backed</div>
+        </div>
+        <div class="unlock-item">
+          <div class="ord">VI.</div>
+          <div>
+            <h4>The Identity Discrepancy Analyzer closes its own loop.</h4>
+            <p>Today the Analyzer surfaces a gap and stops because Graph is read-only. Tomorrow it writes the corrected value back to Entra, bumps ext_audit_version, and the next nightly run sees the gap resolved. A continuous self-correcting user audit.</p>
+          </div>
+          <div class="meta"><strong>Self-correcting</strong>nightly</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06 — SOURCES — cream -->
+  <section id="sources" class="section section--cream">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Section 08 · Sources</span>
+        <h2 class="h2">Ten sources, <span class="em">three statuses.</span></h2>
+        <p class="section-deck">Every data source consulted in this audit. Filter to see what's in production today, what was added this round, and what does not exist anywhere.</p>
+      </header>
+
+      <div class="source-filters" role="group" aria-label="Filter sources">
+        <button class="filter-chip active" data-filter="all" aria-pressed="true">All ten</button>
+        <button class="filter-chip" data-filter="use" aria-pressed="false">In use</button>
+        <button class="filter-chip" data-filter="new" aria-pressed="false">New this audit</button>
+        <button class="filter-chip" data-filter="none" aria-pressed="false">Does not exist</button>
+      </div>
+
+      <div class="sources-list" id="sources-list"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 07 — WHAT'S NEXT — dim cream -->
+  <section id="next" class="section section--dim">
+    <div class="container">
+      <header class="section-header">
+        <span class="label">Section 09 · What's Next</span>
+        <h2 class="h2">From audit, <span class="em">to operational.</span></h2>
+        <p class="section-deck">Two to three working days of execution stand between a complete audit and a fully-backfilled identity ecosystem. The work is gated on one decision.</p>
+      </header>
+
+      <div class="timeline">
+        <div class="timeline-step done">
+          <div class="when">Complete · 2026-05-13</div>
+          <h5>Audit run — 5 tenants, 1,112 humans, 6,853 POS staff</h5>
+          <p>Master workbook (9 sheets), HTT confidence simulation (3 sheets), signature audit (3 sheets). Phase 1 deliverables landed.</p>
+        </div>
+        <div class="timeline-step done">
+          <div class="when">Complete · 2026-05-13</div>
+          <h5>PSH alignment — brand aliases, BCC Zenoti correction, integration docs</h5>
+          <p>589 tests passing. Identity surface buttoned up in freshdesk-oracle. Monday board updated to reflect Phase 1 completion.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="when">Pending · ≤ 1 hour</div>
+          <h5>Dustin + Tyler — extension-attribute slot reconciliation</h5>
+          <p>Lock the extensionAttributeN map. Resolve potential overlap with TLL's existing FAC custom attrs (htt_role, htt_brand, fac_cohort_id). Produces scripts/backfill/schema.json in User-Lifecycle-Agent.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="when">Pending · 1 day</div>
+          <h5>Build scripts/backfill/ in User-Lifecycle-Agent</h5>
+          <p>Seven-script suite — schema, plan builder, dry-run verifier, backfill runner, review-queue exporter, post-write confirmer, rollback helper.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="when">Pending · 30 min interactive</div>
+          <h5>Canary backfill — HTT, 5 users, HIGH-confidence cells only</h5>
+          <p>-TenantAlias HTT -ConfidenceTier HIGH -AttributesOnly ext_brand,ext_company_name -MaxUsers 5 -WhatIf first, then live. Verify with Confirm-Backfill.ps1.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="when">Pending · 1 week</div>
+          <h5>Roll forward by tenant — HTT → BCC → DCE → TLL → FN</h5>
+          <p>BCC cleanest, TLL largest lift (live Mindbody → Entra is the breakthrough), FN most fraught. One interactive session per tenant for all HIGH-confidence cells.</p>
+        </div>
+        <div class="timeline-step">
+          <div class="when">Pending · 2-4 weeks</div>
+          <h5>POS staff ID crosswalks, not payroll employee IDs</h5>
+          <p>For franchise identity matching, the useful external identifiers are Zenoti and Mindbody staff IDs. HR/payroll rosters are not franchise-wide sources of truth and are not required for Phase 1 routing or RBAC.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOPHON — dark maroon -->
+  <footer class="colophon">
+    <div class="container">
+      <div class="colophon-grid">
+        <div>
+          <h6>Methodology</h6>
+          Sources: Microsoft Graph audit across 5 tenants, Zenoti S3 staging, the live Mindbody SQL Server, Cross-Tenant-Utility, SharePoint sweep, signature audit, FBC master list, and brand role documentation. Franchise identity matching uses POS staff identifiers where available; payroll rosters are not franchise identity systems. Confidence model: HIGH / MEDIUM / LOW / NONE per attribute per identity.
+          <div class="companion">
+            <strong>Companion workbook</strong><br>
+            A presentation-quality Excel companion to this report — <em>docs/state-of-identity.xlsx</em> — carries the same sections in drillable data form.
+          </div>
+        </div>
+        <div>
+          <h6>Companion documents</h6>
+          <a href="./IDENTITY-AUDIT-INTEGRATION.md">Integration spec</a><br>
+          <a href="./RBAC-TIER-MODEL.md">RBAC tier model</a><br>
+          <a href="./EXTENSION-ATTRIBUTE-SCHEMA.md">Schema proposal</a><br>
+          <a href="./IDENTITY-READINESS.md">Readiness assessment</a><br>
+          <a href="./TICKET-ROUTING-AUTOMATION-COVERAGE.md">Program coverage</a>
+        </div>
+        <div>
+          <h6>Tracking</h6>
+          <a href="https://htt-brands.monday.com/boards/18411061066">Monday: Ticket Routing Automation Initiative</a><br><br>
+          Phase 1: 5 Done · 3 in flight · 1 parked + cross-brand consolidation item added 2026-05-13.
+        </div>
+      </div>
+      <div class="end-mark">· · ·</div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// ── data ──────────────────────────────────────────────
+const TENANTS = [
+  {
+    code:'HTT', alias:'htt', logo:'logos/htt-maroon.png', name:'Head to Toe Brands', meta:'Corporate',
+    active: 229, title: 20, dept: 20, manager: 8, ext: 0, pos: null, posLabel: 'n/a (parent)',
+    detail: {
+      tellsUs: 'Corporate staff distributed across marketing, finance, IT, and brand presidents. Most attributes empty because no system has ever enforced filling them in — the data lives in onboarding packets, signatures, and org charts, not Entra.',
+      tomorrow: '<strong>ext_brand</strong> reaches 100% on day one (UPN domain is definitive). <strong>title</strong> jumps from 20% to 98% via the signature scrape. <strong>manager</strong> via org-chart derivation reaches 75–85%.',
+    }
+  },
+  {
+    code:'BCC', alias:'bcc', logo:'logos/bcc-orange.png', name:'Bishops Cuts/Color', meta:'Zenoti',
+    active: 160, title: 89, dept: 83, manager: 10, ext: 0, pos: 1173, posLabel: '1,173 Zenoti',
+    detail: {
+      tellsUs: 'The lone bright spot on standard attributes. 89% title and 83% department reflect active HR practice. Manager UPN at 10% mirrors the program-wide gap and is the main backfill target.',
+      tomorrow: '<strong>ext_units_owned</strong> derives directly from Zenoti owner records. <strong>ext_pos_staff_id</strong> should map to Zenoti employee identifiers where available. The backfill is mostly attribute hygiene, not payroll reconciliation.',
+    }
+  },
+  {
+    code:'FN',  alias:'fn', logo:'logos/fn-navy.png',  name:'Frenchies Modern Nail Care', meta:'Zenoti',
+    active: 149, title: 72, dept: 12, manager: 2, ext: 0, pos: 3731, posLabel: '3,731 Zenoti',
+    detail: {
+      tellsUs: 'Department at 12% and manager at 2% are the weakest in the program. Title at 72% suggests the data is somewhere — it just never made it into Entra. The 3,731 POS staff is the largest population in any tenant.',
+      tomorrow: 'Department lifts via inference from Zenoti center mapping. Manager via org chart + onboarding packets. Cross-brand consolidation picks up the FN owners who also appear in other tenants.',
+    }
+  },
+  {
+    code:'TLL', alias:'tll', logo:'logos/tll-amethyst.png', name:'The Lash Lounge', meta:'Mindbody',
+    active: 512, title: 5, dept: 5, manager: 4, ext: 0, pos: 1949, posLabel: '1,949 Mindbody',
+    detail: {
+      tellsUs: 'The biggest single attribute lift in the portfolio. 95% of accounts have no title in Entra — but the data exists. The <strong>live Mindbody SQL Server pipeline</strong> queried for this audit returned 1,949 staff records across 169 studios with role, studio, owner flag, and active status. Provisioned for SSO and stopped there; nothing has ever flowed Mindbody attributes back into Entra.',
+      tomorrow: 'Mindbody SQL backfills title and department directly. The 156-salon FBC master list closes <strong>ext_fbc_upn</strong> to ~95%. TLL becomes the transformation story of the program.',
+    }
+  },
+  {
+    code:'DCE', alias:'dce', logo:'logos/dce-royal-gold.png', name:'Delta Crown Extensions', meta:'Pre-launch',
+    active: 62,  title: 76, dept: 76, manager: 5, ext: 0, pos: null, posLabel: 'n/a (pre-launch)',
+    detail: {
+      tellsUs: 'New tenant, small footprint. Title and department both at 76% reflect a clean fresh setup — Delta Crown is the brand that started on the right foot. Manager at 5% is the same program-wide gap.',
+      tomorrow: '<strong>ext_brand: 100%</strong> trivially. Lifecycle is the easiest to migrate because there is no legacy. Ideal canary tenant after HTT.',
+    }
+  },
+];
+
+// ── census table render ───────────────────────────────
+function covClass(v) { if (v === 0) return 'zero'; if (v < 30) return 'alarm'; if (v < 70) return 'mid'; return 'ok'; }
+function fmtPct(v) { return v === 0 ? '0%' : v + '%'; }
+
+const census = document.getElementById('census-table');
+TENANTS.forEach((t, index) => {
+  const row = document.createElement('div');
+  row.className = 'census-row';
+  row.dataset.tenant = t.alias;
+  row.setAttribute('role', 'button');
+  row.setAttribute('tabindex', '0');
+  row.setAttribute('aria-expanded', 'false');
+  row.setAttribute('aria-controls', `census-detail-${t.alias}`);
+  row.innerHTML = `
+    <div class="tenant-name-cell">
+      <img class="tenant-logo" src="${t.logo}" alt="${t.code}" />
+      <span class="tenant-brand-name">${t.name}</span>
+      <span class="tenant-name-meta">${t.meta}</span>
+    </div>
+    <div class="col">${t.active}</div>
+    <div class="col"><span class="cov ${covClass(t.title)}">${fmtPct(t.title)}</span></div>
+    <div class="col"><span class="cov ${covClass(t.dept)}">${fmtPct(t.dept)}</span></div>
+    <div class="col"><span class="cov ${covClass(t.manager)}">~${t.manager}%</span></div>
+    <div class="col"><span class="cov zero">0%</span></div>
+    <div class="col">${t.posLabel}</div>
+    <div class="col"><span class="census-action"><span class="action-text">Details</span><span class="chev" aria-hidden="true"></span></span></div>
+  `;
+  census.appendChild(row);
+
+  const detail = document.createElement('div');
+  detail.className = 'census-detail';
+  detail.id = `census-detail-${t.alias}`;
+  detail.hidden = true;
+  detail.setAttribute('aria-hidden', 'true');
+  detail.innerHTML = `
+    <div class="detail-grid">
+      <div>
+        <div class="detail-stat" style="margin-bottom:24px;">
+          <span class="label">What this tenant tells us</span>
+          ${t.detail.tellsUs}
+        </div>
+        <div class="detail-stat">
+          <span class="label">After the backfill</span>
+          ${t.detail.tomorrow}
+        </div>
+      </div>
+      <div>
+        <span class="label" style="display:block;margin-bottom:16px;color:var(--gold-accessible);font-family:var(--font-body);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;">Attribute coverage today</span>
+        <div class="attr-mini ${covClass(t.title)}"><span class="l">Title</span><span class="b"><span style="width:${t.title}%"></span></span><span class="v">${t.title}%</span></div>
+        <div class="attr-mini ${covClass(t.dept)}"><span class="l">Department</span><span class="b"><span style="width:${t.dept}%"></span></span><span class="v">${t.dept}%</span></div>
+        <div class="attr-mini ${covClass(t.manager)}"><span class="l">Manager</span><span class="b"><span style="width:${t.manager}%"></span></span><span class="v">~${t.manager}%</span></div>
+        <div class="attr-mini alarm"><span class="l">Ext attrs</span><span class="b"><span style="width:0%"></span></span><span class="v">0%</span></div>
+      </div>
+    </div>
+  `;
+  census.appendChild(detail);
+
+  function toggleDetail() {
+    const isOpen = !detail.classList.contains('open');
+    if (isOpen) {
+      detail.hidden = false;
+      detail.setAttribute('aria-hidden', 'false');
+      detail.classList.add('open');
+    } else {
+      detail.classList.remove('open');
+      detail.hidden = true;
+      detail.setAttribute('aria-hidden', 'true');
+    }
+    row.setAttribute('aria-expanded', String(isOpen));
+  }
+  if (index === 0) {
+    detail.hidden = false;
+    detail.setAttribute('aria-hidden', 'false');
+    detail.classList.add('open');
+    row.setAttribute('aria-expanded', 'true');
+  }
+  row.addEventListener('click', toggleDetail);
+  row.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleDetail();
+    }
+  });
+});
+
+const total = document.createElement('div');
+total.className = 'census-row total';
+total.innerHTML = `
+  <div class="tenant-name-cell"><span style="font-family:var(--font-body);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-accessible);">Total · Five Tenants</span></div>
+  <div class="col">1,112</div>
+  <div class="col"><span class="cov mid">27%</span></div>
+  <div class="col"><span class="cov mid">22%</span></div>
+  <div class="col"><span class="cov alarm">~6%</span></div>
+  <div class="col"><span class="cov zero">0%</span></div>
+  <div class="col">6,853 (+6,033 deferred)</div>
+  <div class="col"></div>
+`;
+census.appendChild(total);
+
+// ── chart 1: per-tenant coverage ──────────────────────
+const covCtx = document.getElementById('chart-coverage').getContext('2d');
+new Chart(covCtx, {
+  type: 'bar',
+  data: {
+    labels: TENANTS.map(t => t.code),
+    datasets: [
+      { label: 'Title',      data: TENANTS.map(t => t.title),   backgroundColor: '#500711' },
+      { label: 'Department', data: TENANTS.map(t => t.dept),    backgroundColor: '#8B6914' },
+      { label: 'Manager',    data: TENANTS.map(t => t.manager), backgroundColor: '#C41E3A' },
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 700, easing: 'easeOutCubic' },
+    plugins: {
+      legend: { labels: { color: '#4A2F2F', font: { family: 'Public Sans', size: 12 }, boxWidth: 12, padding: 18 } },
+      tooltip: {
+        backgroundColor: '#280306',
+        titleFont: { family: 'Public Sans', size: 11 },
+        bodyFont:  { family: 'Public Sans', size: 13 },
+        callbacks: { label: (c) => `${c.dataset.label}: ${c.parsed.y}%` }
+      }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: '#1A0A0A', font: { family: 'Cardo', size: 13, weight: '700' } } },
+      y: { min: 0, max: 100, grid: { color: 'rgba(26,10,10,0.08)' }, ticks: { color: '#6A4B4B', font: { family: 'Public Sans', size: 11 }, callback: v => v + '%' } }
+    }
+  }
+});
+
+// ── chart 2: confidence donut ─────────────────────────
+const confCtx = document.getElementById('chart-confidence').getContext('2d');
+new Chart(confCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['HIGH — auto-write', 'MEDIUM — verify', 'LOW — propose', 'NONE — manual'],
+    datasets: [
+      { label: 'Today',
+        data: [40, 5, 20, 35],
+        backgroundColor: ['rgba(80,7,17,0.35)','rgba(139,105,20,0.35)','rgba(196,30,58,0.35)','rgba(26,10,10,0.12)'],
+        borderColor: '#FAF8F8', borderWidth: 4, weight: 1 },
+      { label: 'After enrichment',
+        data: [78, 5, 10, 7],
+        backgroundColor: ['#500711','#8B6914','#C41E3A','#280306'],
+        borderColor: '#FAF8F8', borderWidth: 4, weight: 1 },
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '55%',
+    animation: { duration: 800, easing: 'easeOutCubic' },
+    plugins: {
+      legend: { position: 'right', labels: { color: '#1A0A0A', font: { family: 'Public Sans', size: 13 }, boxWidth: 12, padding: 16 } },
+      tooltip: {
+        backgroundColor: '#280306',
+        titleFont: { family: 'Public Sans', size: 11 },
+        bodyFont:  { family: 'Public Sans', size: 13 },
+        callbacks: { label: (c) => `${c.dataset.label}: ${c.label.split(' — ')[0]} ${c.parsed}%` }
+      }
+    }
+  }
+});
+
+// ── sources data ──────────────────────────────────────
+const SOURCES = [
+  { n:1, title:'Microsoft Entra ID — 5 tenants', desc:'1,112 active humans, full attribute capture via Get-MultiTenantUserAudit.ps1', status:'use' },
+  { n:2, title:'Zenoti S3 staging', desc:'BCC 1,173 + FN 3,731 staff records, daily 6 AM sync from brand-specific S3 buckets', status:'use' },
+  { n:3, title:'Live Mindbody SQL Server', desc:'TLL 1,949 staff across 169 studios — lashlounge database, stg.Trainers + stg.Studios. Active pipeline; not the legacy Mindbody DB.', status:'use' },
+  { n:4, title:'Email signature audit', desc:'1,112 mailboxes scanned, 532 with signatures, 73 enrichment candidates, 36 discrepancies, 74 bloat flags', status:'new' },
+  { n:5, title:'SharePoint — FBC list + corporate/admin artifacts', desc:'All Brands Master FBC list (modified 2026-05-13), org charts, onboarding packets, and limited corporate/admin roster artifacts. These are validation aids, not franchise HR sources of truth.', status:'new' },
+  { n:6, title:'Cross-Tenant-Utility', desc:'251 cross-brand candidates by email match across BCC/TLL/FN/DCE tenants', status:'use' },
+  { n:7, title:'Extension attribute analysis', desc:'14/15 slots empty across all tenants. Schema proposed: 8 assigned, 7 reserved', status:'new' },
+  { n:8, title:'PSH / freshdesk-oracle DB', desc:'FBC-to-location mapping in legacy/scripts/import_fbc_assignments.py — load-bearing', status:'use' },
+  { n:9, title:'Brand role documentation', desc:'RBAC tiers defined: Multi-Unit Owner / Single-Unit Owner / Manager / Employee', status:'use' },
+  { n:10, title:'HRIS / payroll systems', desc:'Not required for Phase 1 routing or RBAC. Franchise identity matching should use POS staff identifiers from Zenoti/Mindbody; HRIS may matter later for corporate lifecycle fields only.', status:'none' },
+];
+
+const sourcesList = document.getElementById('sources-list');
+SOURCES.forEach(s => {
+  const item = document.createElement('div');
+  item.className = 'source-item';
+  item.dataset.status = s.status;
+  const label = { use: 'In use', new: 'New', none: 'Does not exist' }[s.status];
+  item.innerHTML = `
+    <div class="num">${String(s.n).padStart(2,'0')}</div>
+    <div>
+      <h5>${s.title}</h5>
+      <p>${s.desc}</p>
+    </div>
+    <div class="source-status ${s.status}">${label}</div>
+  `;
+  sourcesList.appendChild(item);
+});
+
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => {
+      c.classList.remove('active');
+      c.setAttribute('aria-pressed', 'false');
+    });
+    chip.classList.add('active');
+    chip.setAttribute('aria-pressed', 'true');
+    const f = chip.dataset.filter;
+    document.querySelectorAll('.source-item').forEach(item => {
+      item.classList.toggle('hidden', !(f === 'all' || item.dataset.status === f));
+    });
+  });
+});
+
+// ── sticky toc active state ───────────────────────────
+const tocLinks = document.querySelectorAll('.tocnav a');
+const sections = Array.from(tocLinks).map(a => document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll', () => {
+  let activeIdx = 0;
+  const y = window.scrollY + 200;
+  sections.forEach((sec, i) => { if (sec && sec.offsetTop <= y) activeIdx = i; });
+  tocLinks.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+}, { passive: true });
+</script>
+
+</body>
+</html>
