@@ -472,7 +472,24 @@ h2.h2 .em { font-style: italic; color: var(--gold); }
 .census-row:last-of-type { border-bottom: 0; }
 .census-row:not(.head):not(.total):focus-visible { outline: 3px solid var(--maroon); outline-offset: -3px; }
 .census-row:hover { background: rgba(212,175,55,0.04); }
-@media(max-width:720px){.census-row{min-width:860px}}
+@media(max-width:720px){
+  .census-wrap{overflow-x:visible}
+  .census-row{min-width:0;grid-template-columns:1fr 1fr;gap:18px 16px;padding:24px 20px;align-items:start}
+  .census-row.head{display:none}
+  .census-row.total{border-top:2px solid var(--gold)}
+  .tenant-name-cell{grid-column:1/-1;align-items:flex-start;text-align:left}
+  .tenant-logo{height:28px;margin:0;max-width:150px}
+  .tenant-name-meta{text-align:left}
+  .census-row .col{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:20px;line-height:1.2}
+  .census-row .col::before{content:attr(data-label);font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-readable)}
+  .census-row .col:last-child{grid-column:1/-1}
+  .census-action{justify-self:start;min-width:120px}
+  .census-detail{padding:0 20px;max-height:0;overflow:hidden}
+  .census-detail.open{max-height:none;padding:24px 20px 30px}
+  .detail-grid{grid-template-columns:1fr;gap:28px}
+  .detail-stat{font-size:16px;line-height:1.55}
+  .attr-mini{grid-template-columns:92px 1fr 42px}
+}
 .census-row.head {
   background: var(--surface-dim);
   cursor: default;
@@ -1746,13 +1763,13 @@ TENANTS.forEach((t, index) => {
       <span class="tenant-brand-name">${t.name}</span>
       <span class="tenant-name-meta">${t.meta}</span>
     </div>
-    <div class="col">${t.active}</div>
-    <div class="col"><span class="cov ${covClass(t.title)}">${fmtPct(t.title)}</span></div>
-    <div class="col"><span class="cov ${covClass(t.dept)}">${fmtPct(t.dept)}</span></div>
-    <div class="col"><span class="cov ${covClass(t.manager)}">~${t.manager}%</span></div>
-    <div class="col"><span class="cov zero">0%</span></div>
-    <div class="col">${t.posLabel}</div>
-    <div class="col"><span class="census-action"><span class="action-text">Details</span><span class="chev" aria-hidden="true"></span></span></div>
+    <div class="col" data-label="Active">${t.active}</div>
+    <div class="col" data-label="Title"><span class="cov ${covClass(t.title)}">${fmtPct(t.title)}</span></div>
+    <div class="col" data-label="Dept"><span class="cov ${covClass(t.dept)}">${fmtPct(t.dept)}</span></div>
+    <div class="col" data-label="Manager"><span class="cov ${covClass(t.manager)}">~${t.manager}%</span></div>
+    <div class="col" data-label="Ext attrs"><span class="cov zero">0%</span></div>
+    <div class="col" data-label="POS overlay">${t.posLabel}</div>
+    <div class="col" data-label="Details"><span class="census-action"><span class="action-text">Details</span><span class="chev" aria-hidden="true"></span></span></div>
   `;
   census.appendChild(row);
 
@@ -1816,13 +1833,13 @@ const total = document.createElement('div');
 total.className = 'census-row total';
 total.innerHTML = `
   <div class="tenant-name-cell"><span style="font-family:var(--font-body);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-accessible);">Total · Five Tenants</span></div>
-  <div class="col">1,112</div>
-  <div class="col"><span class="cov mid">27%</span></div>
-  <div class="col"><span class="cov mid">22%</span></div>
-  <div class="col"><span class="cov alarm">~6%</span></div>
-  <div class="col"><span class="cov zero">0%</span></div>
-  <div class="col">6,853 (+6,033 deferred)</div>
-  <div class="col"></div>
+  <div class="col" data-label="Active">1,112</div>
+  <div class="col" data-label="Title"><span class="cov mid">27%</span></div>
+  <div class="col" data-label="Dept"><span class="cov mid">22%</span></div>
+  <div class="col" data-label="Manager"><span class="cov alarm">~6%</span></div>
+  <div class="col" data-label="Ext attrs"><span class="cov zero">0%</span></div>
+  <div class="col" data-label="POS overlay">6,853 (+6,033 deferred)</div>
+  <div class="col" data-label="Details"></div>
 `;
 census.appendChild(total);
 
